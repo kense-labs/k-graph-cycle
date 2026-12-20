@@ -2,7 +2,7 @@
   "scope": "有向图环路诊断器，基于 Kahn 入度剥离检测自环与多节点环路，报告是否含环与受阻节点数。",
   "domain": "3 节点含自环与环边的 32 组有向图及空图/超限图边界校验。",
   "mutant": [
-    "        if picked < 0 { break; }",
-    "        if picked < 0 { continue; }"
+    "            if indeg[i] == 0 { picked = i; break; }",
+    "            if indeg[i] >= 0 { picked = i; break; }"
   ]
 }
