@@ -1,4 +1,4 @@
-namespace core;
+namespace graph_cycle_core;
 
 import std;
 

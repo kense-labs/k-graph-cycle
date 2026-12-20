@@ -1,7 +1,7 @@
 namespace graph_cycle;
 
 import std;
-import .internal.core;
+import .internal.graph_cycle_core;
 
 struct CycleReport {
     ok:            bool = false,
@@ -16,7 +16,7 @@ fn cycle_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn find_cycle(adj: const bool[:], n: i64) -> CycleReport {
-    if !core::valid_n(n) || adj.len < 64 {
+    if !graph_cycle_core::valid_n(n) || adj.len < 64 {
         return CycleReport { ok: false, rc: 1, has_cycle: false, blocked_nodes: 0 };
     }
     var indeg: i64[8] = [0; 8];
