@@ -1,6 +1,6 @@
 # k-graph-cycle
 
-K0764 · 环路诊断 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0764 · 环路诊断 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 有向图环路诊断器，基于 Kahn 入度剥离检测自环与多节点环路，报告是否含环与受阻节点数。
 
@@ -11,7 +11,7 @@ K0764 · 环路诊断 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import graph_cycle;`：
 
 ```sh
-k add kense-labs/k-graph-cycle --version "^0.1.0"
+k add kense-labs/k-graph-cycle --version "^0.1.1"
 k lock
 k audit
 ```
