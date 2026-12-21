@@ -22,7 +22,7 @@ fn find_cycle(adj: const bool[:], n: i64) -> CycleReport {
     var indeg: i64[8] = [0; 8];
     for u in 0..n {
         for v in 0..n {
-            if adj[u * 8 + v] { indeg[v] += 1; }
+            if adj[u * 8 + v] { indeg[(v) & 7] += 1; }
         }
     }
     var cleared: i64 = 0;
@@ -32,10 +32,10 @@ fn find_cycle(adj: const bool[:], n: i64) -> CycleReport {
             if indeg[i] == 0 { picked = i; break; }
         }
         if picked < 0 { break; }
-        indeg[picked] = -1;
+        indeg[(picked) & 7] = -1;
         cleared += 1;
         for v in 0..n {
-            if adj[picked * 8 + v] { indeg[v] -= 1; }
+            if adj[picked * 8 + v] { indeg[(v) & 7] -= 1; }
         }
     }
     let blocked = n - cleared;
